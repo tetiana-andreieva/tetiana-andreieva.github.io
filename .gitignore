@@ -1,0 +1,20 @@
+# Only the website goes to GitHub. Private notes, tools and backups stay on this computer.
+CLAUDE.md
+README.md
+.claude/
+tania-portfolio-12dec/
+*.zip
+
+# old or unused pictures of Tania (not shown on the site)
+assets/logo/src/
+assets/logo/tania-logo.webp
+assets/logo/ta-favicon.svg
+assets/logo/ta-logo-full.svg
+assets/logo/ta-logo-mark.svg
+assets/media/hello-flow2.webp
+assets/media/photo-mirror.webp
+assets/media/yoga.webp
+assets/media/yoga-twist.webp
+assets/media/cosmic-warp.mp4
+assets/media/cosmic-warp.jpg
+assets/img/005-d101fee8ae.jpg
