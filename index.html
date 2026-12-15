@@ -2266,6 +2266,8 @@ html.has-blob, html.has-blob *, html.has-blob a, html.has-blob button, html.has-
 :root[data-theme="light"]{ --bg:#f4efe4 !important; }
 :root[data-theme="light"] body{ background:var(--bg); }
 :root[data-theme="light"] section.paper{ background:#faf6ee; }
+/* 15 Dec: less empty space between blocks, so pages need less scrolling (her wish) */
+section{ padding-top:clamp(32px,3.6vw,56px); padding-bottom:clamp(32px,3.6vw,56px); }
 /* ===== 15 Dec: phone fixes (her review on her phone) ===== */
 /* light theme stays light: phones with "dark mode for websites" must not turn the vanilla into brown */
 :root[data-theme="light"]{ color-scheme:only light !important; }
