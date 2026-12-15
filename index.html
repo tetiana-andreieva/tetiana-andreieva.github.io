@@ -2295,6 +2295,9 @@ html.sg-swipe .sg-it, html.sg-swipe .sg-stack, html.sg-swipe .sg-head{ scroll-sn
 @media (max-width:820px){
   .tower-mini .tower-ui{ position:static !important; transform:none !important; display:flex; justify-content:center; margin:0 0 18px; }
 }
+/* 15 Dec: every numbered card like "What I care about" on Home: the number sits in a gap on the top line (her wish) */
+.ralf-steps li, .bring > div:has(> small.num){ position:relative; padding-top:32px !important; }
+.ralf-steps li::before, .bring > div > small.num{ position:absolute; top:-7px; left:18px; margin:0 !important; padding:0 10px; background:var(--bg); font-family:var(--mono); font-size:12px !important; line-height:1; letter-spacing:.08em; color:var(--mut) !important; }
 /* 15 Dec: tools and skills on About (chips are info, so thin yellow frame) */
 .tools-wrap{ margin-top:clamp(40px,5vw,64px); }
 .tgroups{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 32px; margin-top:18px; }
