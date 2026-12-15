@@ -2298,6 +2298,17 @@ html.sg-swipe .sg-it, html.sg-swipe .sg-stack, html.sg-swipe .sg-head{ scroll-sn
 /* 15 Dec: every numbered card like "What I care about" on Home: the number sits in a gap on the top line (her wish) */
 .ralf-steps li, .bring > div:has(> small.num){ position:relative; padding-top:32px !important; }
 .ralf-steps li::before, .bring > div > small.num{ position:absolute; top:-7px; left:18px; margin:0 !important; padding:0 10px; background:var(--bg); font-family:var(--mono); font-size:12px !important; line-height:1; letter-spacing:.08em; color:var(--mut) !important; }
+/* 15 Dec: "Where to next?" at the end of every project: the visitor chooses (clickable, so pink frame) */
+.whereto{ border-top:1px solid rgba(128,128,128,.12); }
+.wt-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:20px; }
+.wt{ position:relative; display:flex; flex-direction:column; gap:10px; min-height:132px; padding:22px 22px 20px; border:1.5px solid #ff42ad; border-radius:16px; text-decoration:none; color:var(--text); transition:background .25s, transform .25s; }
+.wt small{ font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--pinkT,#ff42ad); }
+.wt b{ font-family:var(--serif); font-weight:400; font-size:22px; line-height:1.15; padding-right:28px; }
+.wt-go{ position:absolute; right:20px; bottom:18px; font-size:20px; color:var(--pinkT,#ff42ad); transition:transform .25s; }
+.wt:hover, .wt:focus-visible{ background:rgba(255,66,173,.08); }
+.wt:hover .wt-go, .wt:focus-visible .wt-go{ transform:translateX(4px); }
+@media (max-width:980px){ .wt-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:520px){ .wt-grid{ grid-template-columns:1fr; } .wt{ min-height:0; } }
 /* 15 Dec: tools and skills on About (chips are info, so thin yellow frame) */
 .tools-wrap{ margin-top:clamp(40px,5vw,64px); }
 .tgroups{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 32px; margin-top:18px; }
@@ -2845,9 +2856,16 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
     </div>
   </section>
 
-  <section >
+  <!-- 15 Dec: where to next, the visitor chooses (her wish) -->
+  <section class="whereto">
     <div class="wrap">
-      <a class="nextch" href="#portal"><span><span class="mut" data-de="Inzwischen auf der anderen Seite der Tür">Meanwhile, on the other side of the door</span><br><span class="big" data-de="Kapitel 3. Das Webportal →">Chapter 3. The web portal →</span></span><span class="mut" data-de="Der Vermieter">The landlord</span></span></a>
+      <p class="eyebrow" data-de="Wohin als Nächstes?">Where to next?</p>
+      <div class="wt-grid">
+        <a class="wt" href="#portal"><small data-de="Kapitel 3">Chapter 3</small><b data-de="Das Webportal">The web portal</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#landing"><small data-de="Kapitel 1">Chapter 1</small><b data-de="Landingpage">Landing page</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#beyond"><small data-de="Mehr als UX">More than UX</small><b data-de="Jenseits des Designs">Beyond Design</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 </div>
@@ -3123,7 +3141,18 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
           </ul>
         </article>
       </div>
-      <div class="endlinks"><a href="#home" data-de="Zurück zum Anfang">Back to the start</a><a href="#about" data-de="Über mich">About me</a></div>
+    </div>
+  </section>
+  <!-- 15 Dec: where to next, the visitor chooses (her wish) -->
+  <section class="whereto">
+    <div class="wrap">
+      <p class="eyebrow" data-de="Wohin als Nächstes?">Where to next?</p>
+      <div class="wt-grid">
+        <a class="wt" href="#app"><small data-de="Kapitel 2">Chapter 2</small><b data-de="Die App">The app</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#landing"><small data-de="Kapitel 1">Chapter 1</small><b data-de="Landingpage">Landing page</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#beyond"><small data-de="Mehr als UX">More than UX</small><b data-de="Jenseits des Designs">Beyond Design</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 </div>
@@ -3194,6 +3223,18 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
     <div class="cr-nav"><button type="button" id="crPrev" aria-label="Previous page">←</button><span class="cr-count" id="crCount"></span><button type="button" id="crNext" aria-label="Next page">→</button></div>
     <p class="cr-hint" data-de="Klicke oder wische, um umzublättern">Click or swipe to turn the page</p>
   </section>
+  <!-- 15 Dec: where to next, the visitor chooses (her wish) -->
+  <section class="whereto">
+    <div class="wrap">
+      <p class="eyebrow" data-de="Wohin als Nächstes?">Where to next?</p>
+      <div class="wt-grid">
+        <a class="wt" href="#grow"><small data-de="Album 03">Album 03</small><b>Still Growing</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#silence"><small data-de="Album 01">Album 01</small><b data-de="Architektur der Stille">Architecture of Silence</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#app"><small data-de="Kapitel 2">Chapter 2</small><b data-de="Die App">The app</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- ================= STILL GROWING (plants on black: the page itself is the background; scrolling moves the album to the right) ================= -->
@@ -3243,6 +3284,18 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
       </div>
     </div>
   </section>
+  <!-- 15 Dec: where to next, the visitor chooses (her wish) -->
+  <section class="whereto">
+    <div class="wrap">
+      <p class="eyebrow" data-de="Wohin als Nächstes?">Where to next?</p>
+      <div class="wt-grid">
+        <a class="wt" href="#rebel"><small data-de="Album 02">Album 02</small><b data-de="Kleine Hände. Große Fantasie.">Little Hands. Big Imagination.</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#silence"><small data-de="Album 01">Album 01</small><b data-de="Architektur der Stille">Architecture of Silence</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#app"><small data-de="Kapitel 2">Chapter 2</small><b data-de="Die App">The app</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
 </div>
 
 <!-- ================= ARCHITECTURE OF SILENCE (gallery) ================= -->
@@ -3266,6 +3319,18 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
     <blockquote data-de="Architektur ist mehr als Gebäude. Sie ist Licht, Erinnerung, Zeit und die Spuren, die wir hinterlassen.">Architecture is more than buildings. It is light, memory, time and the traces we leave behind.</blockquote>
     <span class="ag-sig">Tania</span>
     <a href="#beyond" class="ag-back" data-de="Zurück zum Portfolio">Back to portfolio</a>
+  </section>
+  <!-- 15 Dec: where to next, the visitor chooses (her wish) -->
+  <section class="whereto">
+    <div class="wrap">
+      <p class="eyebrow" data-de="Wohin als Nächstes?">Where to next?</p>
+      <div class="wt-grid">
+        <a class="wt" href="#rebel"><small data-de="Album 02">Album 02</small><b data-de="Kleine Hände. Große Fantasie.">Little Hands. Big Imagination.</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#grow"><small data-de="Album 03">Album 03</small><b>Still Growing</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#app"><small data-de="Kapitel 2">Chapter 2</small><b data-de="Die App">The app</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
+      </div>
+    </div>
   </section>
 </div>
 
