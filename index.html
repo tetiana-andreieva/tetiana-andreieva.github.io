@@ -2040,7 +2040,7 @@ footer.closing .legal{ margin-top:0 !important; }
 .hcta a.hello-pic{ margin-top:0 !important; align-self:flex-start; }
 
 /* the game talks to the contacts: after a throw a yellow line appears and the e-mail turns pink */
-.tw-nice{ margin:22px 0 0; font-family:var(--mono); font-size:13px; text-transform:uppercase; }
+.tw-nice{ color:#ffc700; cursor:default; margin:22px 0 0; font-family:var(--mono); font-size:13px; text-transform:uppercase; }
 .tw-nice a{ color:#ffc700; text-decoration:none; }
 .clinks a.glow{ color:var(--pinkT,#ff42ad) !important; border-bottom-color:#ff42ad !important; transition:color .6s ease, border-color .6s ease; }
 
@@ -2295,6 +2295,14 @@ html.sg-swipe .sg-it, html.sg-swipe .sg-stack, html.sg-swipe .sg-head{ scroll-sn
 @media (max-width:820px){
   .tower-mini .tower-ui{ position:static !important; transform:none !important; display:flex; justify-content:center; margin:0 0 18px; }
 }
+/* 15 Dec: tools and skills on About (chips are info, so thin yellow frame) */
+.tools-wrap{ margin-top:clamp(40px,5vw,64px); }
+.tgroups{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 32px; margin-top:18px; }
+.tgroups small{ display:block; font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.7; margin-bottom:12px; }
+.chips{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+.chips li{ padding:8px 14px; border:1px solid #ffc700; border-radius:999px; font-size:15px; line-height:1.2; }
+.tools-ai{ max-width:62ch; margin-top:26px; font-size:17px; line-height:1.55; }
+@media (max-width:820px){ .tgroups{ grid-template-columns:1fr; } }
 /* her TANIA logo, top left next to the menu */
 .tlogo{ position:fixed; z-index:21; left:clamp(20px,2.6vw,40px); top:calc(14px + env(safe-area-inset-top,0px)); display:none; line-height:0; }
 /* 14 Dec: TANIA set in Archivo (the site's heading font) so it belongs to the site */
@@ -2468,7 +2476,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
           <a href="mailto:andrelia80888@gmail.com?subject=Hello%20Tetiana" id="twMail" target="_blank" rel="noopener">andrelia80888@gmail.com <span>→</span></a>
           <a href="https://www.linkedin.com/in/tetiana-andreieva-24861a439/" target="_blank" rel="noopener">LinkedIn <span>→</span></a>
         </div>
-        <p class="tw-nice" id="twNice" hidden><a href="mailto:andrelia80888@gmail.com?subject=Hello%20Tetiana" target="_blank" rel="noopener" data-de="Guter Wurf! Jetzt lass uns reden →">Nice throw! Now let’s talk →</a></p>
+        <p class="tw-nice" id="twNice" hidden data-de="Guter Wurf! Jetzt lass uns reden.">Nice throw! Now let’s talk.</p>
         <p class="cname">Tetiana Andreieva</p>
         <div hidden>
         </div>
@@ -3338,6 +3346,16 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <li><small data-de="Kundenberatung">Customer advice</small><div><b>L’Occitane</b><span data-de="Kosmetik und Parfümerie, persönliche Beratung und Kurse in Gesichts- und Körperpflege. Hier habe ich gelernt, zuzuhören.">Cosmetics and perfumery, personal consultations and courses in face and body care. This is where I learned to listen.</span></div></li>
         <li class="now"><small data-de="Jetzt">Now</small><div><b data-de="UX/UI Design">UX/UI design</b><span data-de="Figma, Design Systems und Prototyping. Ich arbeite gern mit KI, um Designideen schnell lebendig zu machen. Hauptprojekt: SchönWohn.">Figma, design systems and prototyping. I like working with AI to bring design ideas to life quickly. Main project: SchönWohn.</span></div></li>
       </ul>
+      <!-- 15 Dec: tools and skills she really uses (her own choice), plus working with Claude -->
+      <div class="tools-wrap">
+        <p class="eyebrow" data-de="Werkzeuge und Skills">Tools and skills</p>
+        <div class="tgroups">
+          <div><small data-de="Design">Design</small><ul class="chips"><li>Figma</li><li>FigJam</li></ul></div>
+          <div><small data-de="Methoden">Methods</small><ul class="chips"><li>Wireframing</li><li>Prototyping</li><li>Design systems</li><li>Desk research</li></ul></div>
+          <div><small data-de="KI">AI</small><ul class="chips"><li>Claude</li><li>Claude Code</li><li>ChatGPT</li><li>Midjourney</li></ul></div>
+        </div>
+        <p class="tools-ai" data-de="Diese Website habe ich zusammen mit Claude Code gebaut: Ich habe jede Seite gestaltet und jede Entscheidung getroffen, Claude hat den Code geschrieben. So arbeite ich gern: KI als Teampartner, der Ideen schnell lebendig macht.">I built this website together with Claude Code: I designed every page and made every decision, Claude wrote the code. This is how I like to work: AI as a team partner that brings ideas to life quickly.</p>
+      </div>
       <!-- 13 Dec: languages as level rings (six segments, A1 to C2) -->
       <div class="lrings-wrap">
         <p class="eyebrow" data-de="Sprachen">Languages</p>
