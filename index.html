@@ -2349,8 +2349,8 @@ html .wall.manual .sweep{ animation:none !important; left:var(--x,50%) !importan
 /* 16 Dec: "What I would do next" as small, quiet text (her wish) */
 .needs.nexts li{ font-size:14px !important; line-height:1.5 !important; color:var(--mut) !important; padding:3px 0 !important; }
 .needs.nexts li::before{ transform:scale(.7); }
-/* 16 Dec: Where to next: five smaller cards, the last one is Contact me (her wish) */
-.wt-grid{ grid-template-columns:repeat(5,minmax(0,1fr)) !important; gap:12px !important; }
+/* 16 Dec: Where to next: four smaller cards (her wish) */
+.wt-grid{ grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:12px !important; }
 .wt{ min-height:0 !important; padding:14px 16px 14px !important; gap:6px !important; border-radius:12px !important; }
 .wt small{ font-size:10px !important; }
 .wt b{ font-size:18px !important; }
@@ -2387,6 +2387,13 @@ section{ padding-top:clamp(48px,5.6vw,88px); padding-bottom:clamp(48px,5.6vw,88p
 }
 .persona.pbig .pnote{ margin-top:14px !important; }
 .persona.pbig ~ h2{ margin-top:clamp(64px,7vw,104px) !important; }
+/* 16 Dec: "SchönWohn" label above each project easier to read: mono font with wider spacing (her wish) */
+.proj .pcap small{ font-family:var(--mono) !important; font-size:12px !important; letter-spacing:.18em !important; text-transform:uppercase; }
+/* 16 Dec: highlighted words in big headings ("that fits", "Seeing beyond the obvious") as a thin yellow outline, like the word game (her wish, a try) */
+.fade{ color:transparent !important; -webkit-text-stroke:1px #ffc700; background:none !important; }
+:root[data-theme="light"] .fade{ -webkit-text-stroke-color:#d9a400; }
+.walltry{ margin:12px 0 0; font-family:var(--mono); font-size:12px; letter-spacing:.04em; color:var(--mut); }
+.wall.manual{ cursor:ew-resize; }
 /* 16 Dec: contact block at the end of every page (not on Home, which has its own) */
 .fcontact-sec{ border-top:1px solid rgba(128,128,128,.12); }
 html[data-page="home"] .fcontact-sec{ display:none; }
@@ -2829,7 +2836,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
     <div class="wrap">
       <p class="eyebrow" data-de="Die App">The app</p>
       <h2 data-de="Schnell suchen. Einmal bewerben. Immer im Bild.">Search fast. Apply once. Always in the loop.</h2>
-      <div class="wallpair"><div class="wall"><div class="wall-inner"><div class="phone"><div class="scr"><img data-img="s_results" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_home" alt=""></div></div><div class="phone long"><div class="scr"><img data-img="s_sent" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_lang" alt=""></div></div><div class="phone long"><div class="scr"><img data-img="s_city" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_chat" alt=""></div></div><div class="phone long"><div class="scr"><img data-img="s_review" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_calendar" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_keys" alt="App screen: offer accepted, keys handover" data-alt-de="App-Screen: Zusage und Schlüsselübergabe"></div></div></div></div>
+      <div class="wallpair"><div class="walltry-box"><div class="wall manual" style="--x:50%"><div class="wall-inner"><div class="phone"><div class="scr"><img data-img="s_results" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_home" alt=""></div></div><div class="phone long"><div class="scr"><img data-img="s_sent" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_lang" alt=""></div></div><div class="phone long"><div class="scr"><img data-img="s_city" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_chat" alt=""></div></div><div class="phone long"><div class="scr"><img data-img="s_review" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_calendar" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_keys" alt="App screen: offer accepted, keys handover" data-alt-de="App-Screen: Zusage und Schlüsselübergabe"></div></div></div></div><p class="walltry" data-de="Probier es aus: Zieh den Pfeil und sieh den hellen und dunklen Modus.">You can try: drag the arrow to see light and dark mode.</p></div>
       <div class="features vlist">
         <div><b data-de="Schnell suchen">Fast search</b><span data-de="Warmmiete, Zimmer und Einzug auf einen Blick.">Warm rent, rooms and move-in date at a glance.</span></div>
         <div><b data-de="Profil einmal anlegen">One profile</b><span data-de="Deine Daten und Dokumente für jede Bewerbung.">Your data and documents, ready for every application.</span></div>
@@ -2928,7 +2935,6 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <a class="wt" href="#landing"><small>SchönWohn</small><b data-de="Landingpage">Landing page</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#beyond"><small data-de="Mehr als UX">More than UX</small><b data-de="Jenseits des Designs">Beyond Design</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
-        <a class="wt wt-contact" href="#contact"><small data-de="Schreib mir">Say hello</small><b data-de="Kontakt">Contact me</b><span class="wt-go" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -3198,7 +3204,6 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <a class="wt" href="#landing"><small>SchönWohn</small><b data-de="Landingpage">Landing page</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#beyond"><small data-de="Mehr als UX">More than UX</small><b data-de="Jenseits des Designs">Beyond Design</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
-        <a class="wt wt-contact" href="#contact"><small data-de="Schreib mir">Say hello</small><b data-de="Kontakt">Contact me</b><span class="wt-go" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -3279,7 +3284,6 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <a class="wt" href="#silence"><small data-de="Album 01">Album 01</small><b data-de="Architektur der Stille">Architecture of Silence</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#app"><small>SchönWohn</small><b data-de="Die App">The app</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
-        <a class="wt wt-contact" href="#contact"><small data-de="Schreib mir">Say hello</small><b data-de="Kontakt">Contact me</b><span class="wt-go" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -3341,7 +3345,6 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <a class="wt" href="#silence"><small data-de="Album 01">Album 01</small><b data-de="Architektur der Stille">Architecture of Silence</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#app"><small>SchönWohn</small><b data-de="Die App">The app</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
-        <a class="wt wt-contact" href="#contact"><small data-de="Schreib mir">Say hello</small><b data-de="Kontakt">Contact me</b><span class="wt-go" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -3378,7 +3381,6 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <a class="wt" href="#grow"><small data-de="Album 03">Album 03</small><b>Still Growing</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#app"><small>SchönWohn</small><b data-de="Die App">The app</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
-        <a class="wt wt-contact" href="#contact"><small data-de="Schreib mir">Say hello</small><b data-de="Kontakt">Contact me</b><span class="wt-go" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
