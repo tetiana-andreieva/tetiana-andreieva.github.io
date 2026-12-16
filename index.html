@@ -2349,6 +2349,14 @@ html .wall.manual .sweep{ animation:none !important; left:var(--x,50%) !importan
 /* 16 Dec: "What I would do next" as small, quiet text (her wish) */
 .needs.nexts li{ font-size:14px !important; line-height:1.5 !important; color:var(--mut) !important; padding:3px 0 !important; }
 .needs.nexts li::before{ transform:scale(.7); }
+/* 16 Dec: Where to next: five smaller cards, the last one is Contact me (her wish) */
+.wt-grid{ grid-template-columns:repeat(5,minmax(0,1fr)) !important; gap:12px !important; }
+.wt{ min-height:0 !important; padding:14px 16px 14px !important; gap:6px !important; border-radius:12px !important; }
+.wt small{ font-size:10px !important; }
+.wt b{ font-size:18px !important; }
+.wt-go{ right:14px !important; bottom:12px !important; font-size:16px !important; }
+@media (max-width:980px){ .wt-grid{ grid-template-columns:repeat(3,minmax(0,1fr)) !important; } }
+@media (max-width:560px){ .wt-grid{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
 /* 16 Dec: contact block at the end of every page (not on Home, which has its own) */
 .fcontact-sec{ border-top:1px solid rgba(128,128,128,.12); }
 html[data-page="home"] .fcontact-sec{ display:none; }
@@ -2890,6 +2898,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <a class="wt" href="#landing"><small>SchönWohn</small><b data-de="Landingpage">Landing page</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#beyond"><small data-de="Mehr als UX">More than UX</small><b data-de="Jenseits des Designs">Beyond Design</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt wt-contact" href="#contact"><small data-de="Schreib mir">Say hello</small><b data-de="Kontakt">Contact me</b><span class="wt-go" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -3159,6 +3168,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <a class="wt" href="#landing"><small>SchönWohn</small><b data-de="Landingpage">Landing page</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#beyond"><small data-de="Mehr als UX">More than UX</small><b data-de="Jenseits des Designs">Beyond Design</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt wt-contact" href="#contact"><small data-de="Schreib mir">Say hello</small><b data-de="Kontakt">Contact me</b><span class="wt-go" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -3239,6 +3249,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <a class="wt" href="#silence"><small data-de="Album 01">Album 01</small><b data-de="Architektur der Stille">Architecture of Silence</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#app"><small>SchönWohn</small><b data-de="Die App">The app</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt wt-contact" href="#contact"><small data-de="Schreib mir">Say hello</small><b data-de="Kontakt">Contact me</b><span class="wt-go" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -3300,6 +3311,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <a class="wt" href="#silence"><small data-de="Album 01">Album 01</small><b data-de="Architektur der Stille">Architecture of Silence</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#app"><small>SchönWohn</small><b data-de="Die App">The app</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt wt-contact" href="#contact"><small data-de="Schreib mir">Say hello</small><b data-de="Kontakt">Contact me</b><span class="wt-go" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -3336,6 +3348,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <a class="wt" href="#grow"><small data-de="Album 03">Album 03</small><b>Still Growing</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#app"><small>SchönWohn</small><b data-de="Die App">The app</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
+        <a class="wt wt-contact" href="#contact"><small data-de="Schreib mir">Say hello</small><b data-de="Kontakt">Contact me</b><span class="wt-go" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -5439,11 +5452,11 @@ document.querySelectorAll('.flipc .flip-in').forEach(function(b){ b.addEventList
 </script>
 <script>
 // 16 Dec: "Contact me" in the menu scrolls to the contact block of the page you are on (her wish)
-(function(){ var a=document.getElementById('navContact'); if(!a) return;
+(function(){ document.querySelectorAll('#navContact, .wt-contact').forEach(function(a){
   a.addEventListener('click',function(e){ e.preventDefault();
     var home=document.documentElement.getAttribute('data-page')==='home';
     var t=document.getElementById(home?'contact':'fcontact'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); });
-})();
+}); })();
 </script>
 <script>
 // 16 Dec: the portal cover in the project list shows the "Ready in three steps" recording on the laptop screen (her wish)
