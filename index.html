@@ -2389,9 +2389,8 @@ section{ padding-top:clamp(48px,5.6vw,88px); padding-bottom:clamp(48px,5.6vw,88p
 .persona.pbig ~ h2{ margin-top:clamp(64px,7vw,104px) !important; }
 /* 16 Dec: "SchönWohn" label above each project easier to read: mono font with wider spacing (her wish) */
 .proj .pcap small{ font-family:var(--mono) !important; font-size:12px !important; letter-spacing:.18em !important; text-transform:uppercase; }
-/* 16 Dec: highlighted words in big headings ("that fits", "Seeing beyond the obvious") as a thin yellow outline, like the word game (her wish, a try) */
-.fade{ color:transparent !important; -webkit-text-stroke:1px #ffc700; background:none !important; }
-:root[data-theme="light"] .fade{ -webkit-text-stroke-color:#d9a400; }
+/* 16 Dec: highlighted words in big headings ("that fits", "Seeing beyond the obvious") are plain text colour now: no grey, no yellow outline (her wish) */
+.fade{ color:var(--text) !important; -webkit-text-stroke:0 !important; background:none !important; }
 .walltry{ margin:12px 0 0; font-family:var(--mono); font-size:12px; letter-spacing:.04em; color:var(--mut); }
 .wall.manual{ cursor:ew-resize; }
 .wall:not(.proj .wall) img{ -webkit-user-drag:none; user-select:none; pointer-events:none; }
