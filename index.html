@@ -2321,7 +2321,8 @@ html .wall.manual .sweep{ animation:none !important; left:var(--x,50%) !importan
 .lvoices li::before{ content:""; position:absolute; top:0; left:0; width:28px; height:2px; background:#ffc700; }
 .rmeta{ gap:6px 22px; }
 .rmeta span{ border:0 !important; padding:0 !important; color:var(--mut); }
-[data-view="portal"] .bring:not(.three) > div{ border:0 !important; border-radius:0 !important; background:none !important; padding:18px 0 0 !important; position:relative; }/* 15 Dec: tools and skills on About (chips are info, so thin yellow frame) */
+.view[data-view="portal"] .bring:not(.why):not(.plain) > div, .view[data-view="portal"] .gf > div{ border:0 !important; border-radius:0 !important; background:none !important; padding:18px 0 0 !important; position:relative; }
+/* 15 Dec: tools and skills on About (chips are info, so thin yellow frame) */
 .tools-wrap{ margin-top:clamp(40px,5vw,64px); }
 .tgroups{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 32px; margin-top:18px; }
 .tgroups small{ display:block; font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.7; margin-bottom:12px; }
