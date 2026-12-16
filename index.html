@@ -2394,6 +2394,10 @@ section{ padding-top:clamp(48px,5.6vw,88px); padding-bottom:clamp(48px,5.6vw,88p
 .walltry{ margin:12px 0 0; font-family:var(--mono); font-size:12px; letter-spacing:.04em; color:var(--mut); }
 .wall.manual{ cursor:ew-resize; }
 .wall:not(.proj .wall) img{ -webkit-user-drag:none; user-select:none; pointer-events:none; }
+/* 16 Dec: the landing page cover scrolls by itself while it is on screen, no hover needed (her wish) */
+@keyframes lfscroll{ 0%,8%{ object-position:50% 0; } 50%,58%{ object-position:50% 100%; } 100%{ object-position:50% 0; } }
+html .pimg.lfull.play img, html.calm .pimg.lfull.play img{ animation:lfscroll 24s ease-in-out infinite !important; transition:none !important; }
+@media (prefers-reduced-motion:reduce){ html .pimg.lfull.play img{ animation:none !important; } }
 /* 16 Dec: contact block at the end of every page (not on Home, which has its own) */
 .fcontact-sec{ border-top:1px solid rgba(128,128,128,.12); }
 html[data-page="home"] .fcontact-sec{ display:none; }
@@ -5491,6 +5495,14 @@ document.querySelectorAll('.flipc .flip-in').forEach(function(b){ b.addEventList
   document.querySelectorAll('video.covvid').forEach(function(v){ v.muted=true; v.loop=true;
     function go(){ try{ var p=play.call(v); if(p&&p.catch) p.catch(function(){}); }catch(e){} }
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting) go(); else v.pause(); }); },{threshold:.2}).observe(v); else go(); });
+})();
+</script>
+<script>
+// 16 Dec: landing page cover scrolls by itself while on screen (her wish)
+(function(){ var els=document.querySelectorAll('.pimg.lfull'); if(!els.length) return;
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){ e.classList.add('play'); }); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(x){ x.target.classList.toggle('play', x.isIntersecting); }); },{threshold:.25});
+  els.forEach(function(e){ io.observe(e); });
 })();
 </script>
 </body>
