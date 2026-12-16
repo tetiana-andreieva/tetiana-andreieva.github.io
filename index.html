@@ -2338,6 +2338,11 @@ html .wall.manual .sweep{ animation:none !important; left:var(--x,50%) !importan
 .wfph em{ font-size:11px; margin-top:12px; }
 .wfpair figcaption{ font-size:24px; margin-top:12px; }
 @media (max-width:640px){ .wfgrid{ grid-template-columns:1fr !important; } }
+/* 16 Dec: hardest part and feedback side by side */
+.hfpair{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(32px,6vw,96px); }
+.hfpair h3{ font-family:var(--serif); font-weight:400; font-size:clamp(24px,2.4vw,32px); line-height:1.15; margin:0 0 14px; }
+.hfpair p{ font-size:17px; line-height:1.6; margin:0; max-width:52ch; }
+@media (max-width:820px){ .hfpair{ grid-template-columns:1fr; } }
 /* 16 Dec: the app hero photo is as wide as the text column (her wish) */
 .top .cover-hand{ max-width:none !important; margin:40px 0 0 !important; }
 /* 15 Dec: tools and skills on About (chips are info, so thin yellow frame) */
@@ -2852,20 +2857,13 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
     </div>
   </section>
 
+  <!-- 16 Dec: hardest part and feedback side by side, shorter (her wish) -->
   <section>
     <div class="wrap">
-      <p class="eyebrow" data-de="Herausforderungen und Learnings">Challenges and learnings</p>
-      <h2 data-de="Was am schwierigsten war">What was hardest</h2>
-      <!-- 14 Dec: one running text instead of three cards (her wish) -->
-      <p class="story" data-de="Am schwierigsten war es, meinen eigenen Stil zu finden. Ich habe viele Referenzen gesammelt und zuerst mit 3D-Icons gearbeitet. Sie haben mir sehr gefallen, passten aber nicht zur ruhigen, warmen Marke, deshalb habe ich sie bewusst weggelassen und auf flache Illustrationen in den Markenfarben gesetzt. Auch die Lesbarkeit über Fotos brauchte mehrere Anläufe: Für den Kalender über dem Foto habe ich Bildwahl, Linienfarbe und Kontrast mehrmals angepasst. Und dann die Details, die man spürt: eine schwebende Navigation und ein klickbarer Prototyp mit über 70 Verbindungen.">The hardest part was finding my own style. I collected lots of references and started with 3D icons. I really liked them, but they didn’t fit the calm, warm brand, so I let them go on purpose and switched to flat illustrations in the brand colours. Readability over photos also took several attempts: for the calendar over a photo I adjusted the image choice, line colour and contrast more than once. And then the details you can feel: a floating navigation and a clickable prototype with more than 70 connections.</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <p class="eyebrow" data-de="Feedback">Feedback</p>
-      <h2 data-de="Was das Feedback gezeigt hat">What the feedback showed</h2>
-      <p class="story" data-de="Insgesamt war das Feedback positiv: Der Ablauf wirkte klar und durchdacht. Bei den Farben gingen die Meinungen auseinander. Manche mochten den starken Kontrast aus Blau und Beige, anderen war er zu viel. Ich habe jeden Hinweis ernst genommen und Screen für Screen eingearbeitet. Ein Beispiel: gleichmäßige Abstände in den Wohnungskarten. Eine kleine Änderung, aber das ganze System wirkt dadurch klarer und ruhiger.">Overall the feedback was positive: the flow felt clear and considered. Opinions split on the colours. Some loved the strong contrast of blue and beige, others found it too much. I took every note seriously and worked it in screen by screen. One example: even spacing in the flat cards. A small change, but it made the whole system clearer and calmer.</p>
+      <div class="hfpair">
+        <div><h3 data-de="Was am schwierigsten war">What was hardest</h3><p data-de="Meinen eigenen Stil zu finden. 3D-Icons gefielen mir sehr, passten aber nicht zur ruhigen, warmen Marke, deshalb bin ich zu flachen Illustrationen in den Markenfarben gewechselt. Lesbarer Text über Fotos brauchte auch mehrere Versuche.">Finding my own style. I loved 3D icons, but they didn’t fit the calm, warm brand, so I switched to flat illustrations in the brand colours. Readable text over photos also took several tries.</p></div>
+        <div><h3 data-de="Was das Feedback gezeigt hat">What the feedback showed</h3><p data-de="Überwiegend positiv: Der Ablauf wirkte klar. Beim starken Kontrast aus Blau und Beige gingen die Meinungen auseinander. Ich habe jeden Hinweis ernst genommen und umgesetzt, zum Beispiel gleichmäßige Abstände in den Wohnungskarten.">Mostly positive: the flow felt clear. Opinions split on the strong contrast of blue and beige. I took every note seriously and worked it in, for example even spacing in the flat cards.</p></div>
+      </div>
     </div>
   </section>
 
@@ -2914,13 +2912,9 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
   <section>
     <div class="wrap">
       <p class="eyebrow pk" data-de="Wie Ralf entstanden ist">How Ralf came about</p>
-      <h2 data-de="Desk Research, noch keine Interviews">Desk research, no interviews yet</h2>
-      <p class="lead" data-de="Ralf ist eine Proto-Persona, keine echte Person. Ich bin in drei Schritten vorgegangen: Zuerst habe ich mit KI bestehende Plattformen für Vermieter analysiert. Dann habe ich echte Bewertungen und Erfahrungsberichte von Vermietern gesammelt und nach wiederkehrenden Problemen ausgewertet. Aus diesen Geschichten entstand Ralf, mit Zielen, Sorgen und einem typischen Alltag.">Ralf is a proto-persona, not a real person. I worked in three steps: first I used AI to analyse existing platforms for landlords. Then I collected real reviews and posts in which landlords describe their problems, and looked for the pains that kept coming back. From these stories I built Ralf, with his goals, worries and a typical day.</p>
-      <ol class="ralf-steps">
-        <li><b data-de="Plattformen analysieren">Analyse platforms</b><span data-de="Bestehende Vermieter-Portale mit KI verglichen: was sie bieten und was fehlt.">Compared existing landlord portals with AI: what they offer and what is missing.</span></li>
-        <li><b data-de="Echte Stimmen sammeln">Collect real voices</b><span data-de="Bewertungen und Erfahrungsberichte von Vermietern gesammelt und nach wiederkehrenden Problemen sortiert.">Gathered landlord reviews and posts and sorted them by recurring pain points.</span></li>
-        <li><b data-de="Persona bauen">Build the persona</b><span data-de="Aus den Mustern entstand Ralf. Der nächste Schritt wären Gespräche mit echten Vermietern.">Ralf grew out of these patterns. The next step would be talking to real landlords.</span></li>
-      </ol>
+      <!-- 16 Dec: shorter, to the point (her wish). Still honest: AI-assisted desk research, no interviews -->
+      <h2 data-de="Wie Ralf entstanden ist">How Ralf came about</h2>
+      <p class="pnote" style="margin:0 0 28px" data-de="Proto-Persona aus KI-gestütztem Desk Research: bestehende Vermieter-Plattformen verglichen und echte Bewertungen und Beiträge von Vermietern gesammelt. Noch keine Interviews.">Proto-persona from AI-assisted desk research: I compared existing landlord platforms and collected real reviews and posts by landlords. No interviews yet.</p>
       <div class="lvoices">
         <p class="lv-head" data-de="Was Vermieter sagen">What landlords say</p>
         <ul>
@@ -2931,7 +2925,6 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         </ul>
         <p class="lv-src" data-de="Sinngemäß wiedergegeben aus Beiträgen und Bewertungen von Vermietern, u. a. ImmoScout24, ohne-makler.net, mydealz, Finanztip, Berliner Zeitung.">Paraphrased from landlord posts and reviews, e.g. ImmoScout24, ohne-makler.net, mydealz, Finanztip, Berliner Zeitung.</p>
       </div>
-      <div class="rmeta"><span data-de="Proto-Persona">Proto-persona</span><span data-de="KI-gestütztes Desk Research">AI-assisted desk research</span></div>
       <div class="rhead"><small data-de="Angenommenes Problem">Assumed pain point</small><small></small><small data-de="Was ich gestaltet habe">What I designed</small></div>
       <ul class="insights">
         <li><span class="asm" data-de="Möchte das Gesicht der Person sehen und wissen, wo sie arbeitet oder studiert.">Wants to see the person’s face and know where they work or study.</span><span class="arr" aria-hidden="true">→</span><span data-de="Bewerberprofil mit Foto, Beruf und Verifizierung.">Applicant profile with photo, job and verification.</span></li>
