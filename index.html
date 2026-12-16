@@ -2394,6 +2394,7 @@ section{ padding-top:clamp(48px,5.6vw,88px); padding-bottom:clamp(48px,5.6vw,88p
 :root[data-theme="light"] .fade{ -webkit-text-stroke-color:#d9a400; }
 .walltry{ margin:12px 0 0; font-family:var(--mono); font-size:12px; letter-spacing:.04em; color:var(--mut); }
 .wall.manual{ cursor:ew-resize; }
+.wall:not(.proj .wall) img{ -webkit-user-drag:none; user-select:none; pointer-events:none; }
 /* 16 Dec: contact block at the end of every page (not on Home, which has its own) */
 .fcontact-sec{ border-top:1px solid rgba(128,128,128,.12); }
 html[data-page="home"] .fcontact-sec{ display:none; }
@@ -5467,7 +5468,10 @@ document.querySelectorAll('.flipc .flip-in').forEach(function(b){ b.addEventList
     var down=false, pct=50;
     function set(p){ pct=Math.max(0,Math.min(100,p)); w.classList.add('manual'); w.style.setProperty('--x',pct+'%'); w.setAttribute('aria-valuenow',Math.round(pct)); }
     function fromEvent(e){ var r=w.getBoundingClientRect(); set((e.clientX-r.left)/r.width*100); }
-    w.addEventListener('pointerdown',function(e){ down=true; try{ w.setPointerCapture(e.pointerId); }catch(_){} fromEvent(e); });
+    // a real mouse would otherwise start dragging the phone picture and cancel the move
+    w.addEventListener('dragstart',function(e){ e.preventDefault(); });
+    w.querySelectorAll('img').forEach(function(im){ im.setAttribute('draggable','false'); });
+    w.addEventListener('pointerdown',function(e){ if(e.button>0) return; e.preventDefault(); down=true; try{ w.setPointerCapture(e.pointerId); }catch(_){} fromEvent(e); });
     w.addEventListener('pointermove',function(e){ if(down) fromEvent(e); });
     ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){ w.addEventListener(t,function(){ down=false; }); });
     w.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); set((w.classList.contains('manual')?pct:50)+(e.key==='ArrowRight'?5:-5)); } });
