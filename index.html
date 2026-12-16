@@ -2343,6 +2343,16 @@ html .wall.manual .sweep{ animation:none !important; left:var(--x,50%) !importan
 .hfpair h3{ font-family:var(--serif); font-weight:400; font-size:clamp(24px,2.4vw,32px); line-height:1.15; margin:0 0 14px; }
 .hfpair p{ font-size:17px; line-height:1.6; margin:0; max-width:52ch; }
 @media (max-width:820px){ .hfpair{ grid-template-columns:1fr; } }
+.lvoices ul{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; max-width:900px; }
+@media (max-width:560px){ .lvoices ul{ grid-template-columns:1fr !important; } }
+/* 16 Dec: contact block at the end of every page (not on Home, which has its own) */
+.fcontact-sec{ border-top:1px solid rgba(128,128,128,.12); }
+html[data-page="home"] .fcontact-sec{ display:none; }
+.fcontact .hbig{ font-size:clamp(30px,3.8vw,56px) !important; }
+.fcontact .clinks a{ font-size:clamp(18px,1.8vw,26px) !important; overflow-wrap:anywhere; }
+/* 16 Dec: "Contact me" in the menu is a plain item, not highlighted (her wish) */
+.chapters a.nc{ color:inherit !important; margin-left:0 !important; border-top:0 !important; }
+.chapters a.nc::before{ display:none !important; }
 /* 16 Dec: the app hero photo is as wide as the text column (her wish) */
 .top .cover-hand{ max-width:none !important; margin:40px 0 0 !important; }
 /* 15 Dec: tools and skills on About (chips are info, so thin yellow frame) */
@@ -2421,8 +2431,8 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
     <a href="#beyond" data-nav="beyond" data-de="Jenseits des Designs">Beyond Design</a>
     <a href="#about" data-nav="about" data-de="Über mich">About</a>
     <!-- 15 Dec: her contacts right in the menu (her wish, they were too far down on the phone) -->
-    <a class="nc nc-first" href="mailto:andrelia80888@gmail.com?subject=Hello%20Tetiana" target="_blank" rel="noopener" data-de="E-Mail">Email</a>
-    <a class="nc" href="https://www.linkedin.com/in/tetiana-andreieva-24861a439/" target="_blank" rel="noopener">LinkedIn</a>
+    <!-- 16 Dec: one plain "Contact me" item instead of Email and LinkedIn (her wish); it scrolls to the contact block of the page -->
+    <a class="nc" href="#contact" id="navContact" data-de="Kontakt">Contact me</a>
   </nav>
   <div class="tools">
     <button type="button" class="theme" id="themeBtn" aria-pressed="false" aria-label="Light or dark"><i></i><span id="themeLbl">Light</span></button>
@@ -2919,9 +2929,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <p class="lv-head" data-de="Was Vermieter sagen">What landlords say</p>
         <ul>
           <li data-de="„Nach einer Anzeige kommen hunderte Anfragen, und ich schaffe es nicht, alle zu lesen.“">“One listing brings hundreds of requests, and I can’t read them all.”</li>
-          <li data-de="„Zur Besichtigung kommt die Hälfte einfach nicht, ohne abzusagen.“">“Half the people just don’t show up to the viewing, without cancelling.”</li>
           <li data-de="„Unterlagen fehlen, und ich laufe jedem einzelnen Dokument hinterher.“">“Documents are missing, and I chase every single one.”</li>
-          <li data-de="„Für Vertrag und Übergabe brauche ich mehr Zeit als für die Suche.“">“The contract and handover take me longer than the search itself.”</li>
         </ul>
         <p class="lv-src" data-de="Sinngemäß wiedergegeben aus Beiträgen und Bewertungen von Vermietern, u. a. ImmoScout24, ohne-makler.net, mydealz, Finanztip, Berliner Zeitung.">Paraphrased from landlord posts and reviews, e.g. ImmoScout24, ohne-makler.net, mydealz, Finanztip, Berliner Zeitung.</p>
       </div>
@@ -2943,12 +2951,12 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
       <div class="persona pbig">
         <img data-img="ralf" alt="Ralf on the phone at his laptop" width="600" height="800">
         <div>
-          <p class="lead" data-de="Ralf Becker, privater Vermieter. Er besitzt drei Wohnungen in Hamburg, in Ottensen, Bahrenfeld und Winterhude, und vermietet sie selbst.">Ralf Becker, private landlord. He owns three flats in Hamburg, in Ottensen, Bahrenfeld and Winterhude, and rents them out himself.</p>
+          <p class="lead" data-de="Ralf Becker, privater Vermieter mit drei Wohnungen in Hamburg.">Ralf Becker, private landlord with three flats in Hamburg.</p>
           <div class="gf">
             <div><small data-de="Ziele">Goals</small><ul class="needs">
-              <li data-de="Alle Wohnungen, Bewerbungen und Unterlagen an einem Ort, nicht im Postfach.">All flats, applications and documents in one place, not in his inbox.</li>
-              <li data-de="Sofort sehen, wer passt und wessen Unterlagen vollständig sind.">See at once who fits and whose documents are complete.</li>
-              <li data-de="Sicher sein, dass die Auswahl fair und rechtssicher ist: AGG und Datenschutz.">Be sure the choice is fair and legal: AGG and data protection.</li></ul></div>
+              <li data-de="Alles an einem Ort, nicht im Postfach.">Everything in one place, not in his inbox.</li>
+              <li data-de="Sofort sehen, wer passt.">See at once who fits.</li>
+              <li data-de="Eine faire und rechtssichere Auswahl.">A fair and legal choice.</li></ul></div>
             <div><small data-de="Frust">Frustrations</small><ul class="needs">
               <li data-de="Hunderte Bewerbungen per E-Mail.">Hundreds of applications by email.</li>
               <li data-de="Verstreute und unvollständige Unterlagen.">Scattered and incomplete documents.</li>
@@ -3497,6 +3505,16 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
 </div>
 </main>
 
+<section class="fcontact-sec">
+  <!-- 16 Dec: contact on every page, so nobody has to go back to the start (her wish). Hidden on Home, which has its own -->
+  <div class="wrap fcontact" id="fcontact">
+    <h2 class="hbig" data-de="Lernen wir uns kennen.">Let’s get to know each other.</h2>
+    <div class="clinks">
+      <a href="mailto:andrelia80888@gmail.com?subject=Hello%20Tetiana" target="_blank" rel="noopener">andrelia80888@gmail.com <span>→</span></a>
+      <a href="https://www.linkedin.com/in/tetiana-andreieva-24861a439/" target="_blank" rel="noopener">LinkedIn <span>→</span></a>
+    </div>
+  </div>
+</section>
 <footer class="closing">
   <nav class="dest" aria-label="Pages"><a href="#work" data-de="Arbeiten">Work</a><a href="#beyond" data-de="Jenseits des Designs">Beyond Design</a><a href="#about" data-de="Über mich">About</a><a href="#home" data-de="Start">Start</a></nav>
   <div class="legal"><span>© 2026 Tetiana Andreieva</span><span class="a11y-note" data-de="Barrierefreiheit: selbst geprüft nach WCAG 2.1 AA, Dezember 2026">Accessibility: self-checked against WCAG 2.1 AA, December 2026</span><span data-de="Hinter dem Design steckt ein Mensch.">Behind the design, there is a person.</span></div>
@@ -3961,7 +3979,7 @@ IMG.vbg="assets/img/058-32feff243c.webp"; IMG.card1="assets/img/059-eafca931b3.w
   var views=['home','work','landing','app','portal','beyond','silence','sometimes','rebel','grow','about'];
   function route(){
     var v=(location.hash||'').replace('#',''); if(views.indexOf(v)<0) v='home';
-    document.querySelectorAll('.view').forEach(function(el){ el.hidden = el.dataset.view!==v; });
+    document.querySelectorAll('.view').forEach(function(el){ el.hidden = el.dataset.view!==v; }); document.documentElement.setAttribute('data-page',v);
     var nk=(v==='landing'||v==='app'||v==='portal')?'work':((v==='silence'||v==='sometimes'||v==='rebel'||v==='grow')?'beyond':v); document.querySelectorAll('[data-nav]').forEach(function(a){ if(a.dataset.nav===nk) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
     window.scrollTo(0,0); requestAnimationFrame(function(){ fitAll(); fitHands(); fitScroll(); });
   }
@@ -5424,6 +5442,14 @@ document.querySelectorAll('.flipc .flip-in').forEach(function(b){ b.addEventList
     ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){ w.addEventListener(t,function(){ down=false; }); });
     w.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); set((w.classList.contains('manual')?pct:50)+(e.key==='ArrowRight'?5:-5)); } });
   });
+})();
+</script>
+<script>
+// 16 Dec: "Contact me" in the menu scrolls to the contact block of the page you are on (her wish)
+(function(){ var a=document.getElementById('navContact'); if(!a) return;
+  a.addEventListener('click',function(e){ e.preventDefault();
+    var home=document.documentElement.getAttribute('data-page')==='home';
+    var t=document.getElementById(home?'contact':'fcontact'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); });
 })();
 </script>
 </body>
