@@ -2311,7 +2311,7 @@ html.sg-swipe .sg-it, html.sg-swipe .sg-stack, html.sg-swipe .sg-head{ scroll-sn
 @media (max-width:980px){ .wt-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:520px){ .wt-grid{ grid-template-columns:1fr; } .wt{ min-height:0; } }
 /* 16 Dec: the light/dark line on the app phones can be dragged by the visitor (her wish); it moves by itself until touched */
-.wall:has(.wall-dark){ cursor:ew-resize; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.wall:has(.wall-dark):not(.proj .wall){ cursor:ew-resize; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
 .wall .sweep::after{ content:"↔"; position:absolute; top:50%; left:50%; width:34px; height:34px; transform:translate(-50%,-50%); border-radius:50%; background:#ff42ad; color:#0a0a0a; display:grid; place-items:center; font-size:16px; line-height:1; box-shadow:0 0 0 4px rgba(255,66,173,.25); }
 html .wall.manual .wall-dark{ animation:none !important; clip-path:inset(0 calc(100% - var(--x,50%)) 0 0) !important; }
 html .wall.manual .sweep{ animation:none !important; left:var(--x,50%) !important; opacity:1 !important; }
@@ -2324,6 +2324,16 @@ html .wall.manual .sweep{ animation:none !important; left:var(--x,50%) !importan
 .view[data-view="portal"] .bring:not(.why):not(.plain) > div, .view[data-view="portal"] .gf > div{ border:0 !important; border-radius:0 !important; background:none !important; padding:18px 0 0 !important; position:relative; }
 /* 16 Dec: less text (her wish): the small labels above big headings are gone; labels that name a block on their own stay */
 .eyebrow:has(+ h1), .eyebrow:has(+ h2), .eyebrow:has(+ h3){ display:none !important; }
+/* 16 Dec: the app cover in the project list is the light/dark phone wall (her wish) */
+.proj .pimg.pwall .wall{ height:100% !important; margin:0 !important; border-radius:0 !important; cursor:pointer; }
+.proj .pimg.pwall .wall-inner{ --pw:clamp(64px,6vw,92px); gap:12px; }
+.proj .pimg.pwall .wall-inner .phone:nth-child(3n+2){ margin-top:-36px; }
+.proj .pimg.pwall .sweep::after{ display:none; }
+/* 16 Dec: Anna block simpler: goals and frustrations without frames, one short note on how she came about */
+.view[data-view="app"] .gf > div{ border:0 !important; border-radius:0 !important; background:none !important; padding:0 !important; }
+.pnote{ margin-top:28px; max-width:62ch; font-family:var(--mono); font-size:12px; line-height:1.6; text-transform:uppercase; letter-spacing:.04em; color:var(--mut); }
+/* 16 Dec: the app hero photo is as wide as the text column (her wish) */
+.top .cover-hand{ max-width:none !important; margin:40px 0 0 !important; }
 /* 15 Dec: tools and skills on About (chips are info, so thin yellow frame) */
 .tools-wrap{ margin-top:clamp(40px,5vw,64px); }
 .tgroups{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 32px; margin-top:18px; }
@@ -2463,7 +2473,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
       <h2 data-de="SchönWohn. Ein Ökosystem, drei Projekte.">SchönWohn. One ecosystem, three projects.</h2>
       <div class="projects">
         <a class="proj" href="#app">
-          <span class="pimg"><img data-img="g_phone_home" alt="Phone with the SchönWohn app"></span>
+          <span class="pimg pwall"><span class="sr" data-de="Die Screens der SchönWohn-App im hellen und dunklen Modus">The SchönWohn app screens in light and dark mode</span><div class="wall"><div class="wall-inner"><div class="phone"><div class="scr"><img data-img="s_results" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_home" alt=""></div></div><div class="phone long"><div class="scr"><img data-img="s_sent" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_lang" alt=""></div></div><div class="phone long"><div class="scr"><img data-img="s_city" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_chat" alt=""></div></div><div class="phone long"><div class="scr"><img data-img="s_review" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_calendar" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_keys" alt="App screen: offer accepted, keys handover" data-alt-de="App-Screen: Zusage und Schlüsselübergabe"></div></div></div></div></span>
           <span class="pcap"><small>SchönWohn</small><b data-de="App für Mieter">App for renters</b><span data-de="Suchen, einmal bewerben, alles bis zum Schlüssel verfolgen.">Search, apply once, follow everything until the keys.</span><i class="ptags" data-de="Persona, User Flow, Wireframes, UI, Prototyp">Persona, user flow, wireframes, UI, prototype</i><em class="pgo" data-de="Case ansehen →">View case →</em></span>
         </a>
         <a class="proj" href="#portal">
@@ -2539,7 +2549,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
       <p class="lead" data-de="SchönWohn: ein Ökosystem aus drei Teilen. Die Landingpage ist der Eingang, die App ist für Wohnungssuchende und das Webportal für Vermieter. Alle drei teilen eine Marke und einen Look, damit sich Mieter und Vermieter am selben Ort treffen. Von der Idee bis zum Prototyp.">SchönWohn: one ecosystem in three parts. The landing page is the way in, the app is for people looking for a flat and the web portal is for landlords. All three share one brand and one look, so renters and landlords meet in the same place. From idea to prototype.</p>
       <div class="projects">
         <a class="proj" href="#app">
-          <span class="pimg"><img data-img="g_phone_home" alt="Phone with the SchönWohn app"></span>
+          <span class="pimg pwall"><span class="sr" data-de="Die Screens der SchönWohn-App im hellen und dunklen Modus">The SchönWohn app screens in light and dark mode</span><div class="wall"><div class="wall-inner"><div class="phone"><div class="scr"><img data-img="s_results" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_home" alt=""></div></div><div class="phone long"><div class="scr"><img data-img="s_sent" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_lang" alt=""></div></div><div class="phone long"><div class="scr"><img data-img="s_city" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_chat" alt=""></div></div><div class="phone long"><div class="scr"><img data-img="s_review" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_calendar" alt=""></div></div><div class="phone"><div class="scr"><img data-img="s_keys" alt="App screen: offer accepted, keys handover" data-alt-de="App-Screen: Zusage und Schlüsselübergabe"></div></div></div></div></span>
           <span class="pcap"><small>SchönWohn</small><b data-de="App für Mieter">App for renters</b><span data-de="Suchen, einmal bewerben, alles bis zum Schlüssel verfolgen.">Search, apply once, follow everything until the keys.</span><i class="ptags" data-de="Persona, User Flow, Wireframes, UI, Prototyp">Persona, user flow, wireframes, UI, prototype</i><em class="pgo" data-de="Case ansehen →">View case →</em></span>
         </a>
         <a class="proj" href="#portal">
@@ -2701,7 +2711,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
       <div class="persona pbig">
         <img data-img="anna" alt="Anna smiling at her phone" width="476" height="634">
         <div>
-          <p class="lead" data-de="Anna Müller, 29. UX-Designerin, zieht für einen neuen Job nach Hamburg und sucht eine 2-Zimmer-Wohnung in Ottensen, bis 1.500 € Warmmiete.">Anna Müller, 29. A UX designer moving to Hamburg for a new job, looking for a 2-room flat in Ottensen, up to €1,500 warm rent.</p>
+          <p class="lead" data-de="Anna Müller, 29. UX-Designerin, zieht nach Hamburg und sucht eine 2-Zimmer-Wohnung bis 1.500 € warm.">Anna Müller, 29. UX designer, moving to Hamburg, looking for a 2-room flat up to €1,500 warm.</p>
           <div class="gf">
             <div><small data-de="Ziele">Goals</small><ul class="needs">
               <li data-de="Schnell eine passende Wohnung finden.">Find a fitting flat fast.</li>
@@ -2714,30 +2724,12 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
           </div>
         </div>
       </div>
-      <!-- 14 Dec: how Anna came about (talks with friends and acquaintances, no formal interviews) -->
-      <p class="eyebrow pk" style="margin-top:56px" data-de="Wie Anna entstanden ist">How Anna came about</p>
-      <p class="lead" data-de="Anna ist eine Proto-Persona. Sie beruht auf Gesprächen mit Freunden und Bekannten, die in Deutschland eine Wohnung gesucht haben. Es waren offene Gespräche, keine formellen Interviews. Ich habe zugehört, was sie erlebt haben, und darauf geachtet, was sich wiederholt.">Anna is a proto-persona. She is based on talks with friends and acquaintances who have looked for a flat in Germany. These were open conversations, not formal interviews. I listened to what they went through and paid attention to what kept repeating.</p>
-      <ol class="ralf-steps">
-        <li><b data-de="Zuhören">Listen</b><span data-de="Freunde und Bekannte erzählten, wie ihre Wohnungssuche lief: Portale, Anfragen, Besichtigungen, Warten.">Friends and acquaintances told me how their flat search went: portals, requests, viewings, waiting.</span></li>
-        <li><b data-de="Muster finden">Find patterns</b><span data-de="Immer wieder kamen dieselben Probleme: keine Antwort, Unterlagen für jede Anfrage neu, Termine am Telefon.">The same problems came up again and again: no answer, documents for every request, viewing dates by phone.</span></li>
-        <li><b data-de="Anna bauen">Build Anna</b><span data-de="Aus diesen Geschichten entstand eine Person mit klaren Zielen und Sorgen, an der ich jede Designentscheidung prüfen konnte.">These stories became one person with clear goals and worries, so I could check every design decision against her.</span></li>
-      </ol>
-      <div class="rmeta"><span data-de="Proto-Persona">Proto-persona</span><span data-de="Gespräche mit Freunden und Bekannten">Talks with friends and acquaintances</span></div>
+      <!-- 16 Dec: how Anna came about, now one short line (her wish: less text). Still honest: no formal interviews -->
+      <p class="pnote" data-de="Proto-Persona aus offenen Gesprächen mit Freunden und Bekannten, die in Deutschland eine Wohnung gesucht haben. Keine formellen Interviews.">Proto-persona built from open talks with friends and acquaintances who looked for a flat in Germany. No formal interviews.</p>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <p class="eyebrow" data-de="Die UX-Aufgabe">The UX task</p>
-      <h2 class="taskq" data-de="Den Weg vom ersten Suchen bis zum Schlüssel so einfach machen, dass niemand den Überblick verliert.">Make the way from the first search to the keys so simple that nobody loses track.</h2>
-      <div class="bring three">
-        <div><small class="num">01</small><b data-de="Einmal statt immer wieder">Once, not again and again</b><span data-de="Ein Mieterprofil mit allen Unterlagen, für jede Bewerbung wiederverwendbar.">One renter profile with all documents, reusable for every application.</span></div>
-        <div><small class="num">02</small><b data-de="Immer wissen, wo man steht">Always know where you stand</b><span data-de="Ein klarer Status für jede Bewerbung: gesendet, in Prüfung, Besichtigung, Zusage.">A clear status for every application: sent, in review, viewing, accepted.</span></div>
-        <div><small class="num">03</small><b data-de="Ruhe statt Stress">Calm instead of stress</b><span data-de="Wenige Schritte pro Screen, klare Sprache und eine warme, ruhige Gestaltung.">Few steps per screen, clear language and a warm, calm look.</span></div>
-      </div>
-    </div>
-  </section>
-
+  <!-- 16 Dec: "The UX task" section removed (her wish: less text) -->
   <section >
     <div class="wrap">
       <p class="eyebrow" data-de="Ihr Weg">Her path</p>
@@ -5421,7 +5413,7 @@ document.querySelectorAll('.flipc .flip-in').forEach(function(b){ b.addEventList
 // 16 Dec: the visitor can drag the light/dark line on the app phones (her wish). It moves by itself until someone touches it.
 (function(){
   document.querySelectorAll('.wall').forEach(function(w){
-    if(!w.querySelector('.wall-dark')) return;
+    if(!w.querySelector('.wall-dark') || w.closest('.proj')) return;
     w.setAttribute('role','slider'); w.setAttribute('tabindex','0'); w.setAttribute('aria-valuemin','0'); w.setAttribute('aria-valuemax','100');
     var lbl=function(){ return document.documentElement.lang==='de' ? 'Hell und dunkel vergleichen' : 'Compare light and dark'; };
     w.setAttribute('aria-label',lbl());
