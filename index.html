@@ -2376,6 +2376,8 @@ section{ padding-top:clamp(48px,5.6vw,88px); padding-bottom:clamp(48px,5.6vw,88p
   .vh{ max-width:none !important; }
   .proj{ grid-template-columns:minmax(0,65fr) minmax(0,35fr) !important; gap:clamp(24px,3.4vw,56px) !important; }
 }
+/* 16 Dec: the app title on one line (her wish) */
+@media (min-width:821px){ h1.stagger.oneline span{ display:inline; } h1.stagger.oneline span + span::before{ content:" "; } }
 /* 16 Dec: contact block at the end of every page (not on Home, which has its own) */
 .fcontact-sec{ border-top:1px solid rgba(128,128,128,.12); }
 html[data-page="home"] .fcontact-sec{ display:none; }
@@ -2632,7 +2634,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <div><dt data-de="Rolle">Role</dt><dd data-de="UX/UI Designerin">UX/UI Designer</dd></div>
         <div><dt data-de="Plattform">Platform</dt><dd>Web</dd></div>
         <div><dt data-de="Branche">Industry</dt><dd>PropTech</dd></div>
-        <div><dt data-de="Jahr">Year</dt><dd>2026</dd></div>
+        <div><dt data-de="Dauer">Timeline</dt><dd data-de="1 Monat">1 month</dd></div>
       </dl>
       <div class="scene2 candle" data-q="288,200 913,200 912,594 289,594" data-iw="1535"><img class="lapimg" src="assets/media/laptop-candle.webp" alt=""><div class="scr2 scrolly"><img data-img="landing" alt="The SchönWohn landing page scrolling on a laptop"></div><span class="cglow" aria-hidden="true"></span><span class="cflame" aria-hidden="true"></span></div>
     </div>
@@ -2731,13 +2733,13 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
   <section class="top">
     <div class="wrap">
       <p class="eyebrow" data-de="Kapitel 2. App">Chapter 2. App</p>
-      <h1 class="stagger"><span data-de="Ein Zuhause,">A home</span><span class="fade" data-de="das zu dir">that fits</span><span data-de="passt.">you.</span></h1>
+      <h1 class="stagger oneline"><span data-de="Ein Zuhause,">A home</span><span class="fade" data-de="das zu dir">that fits</span><span data-de="passt.">you.</span></h1>
       <p class="lead" data-de="SchönWohn ist eine App für alle, die in Deutschland eine Wohnung suchen: suchen, einmal mit allen Unterlagen bewerben und jeden Schritt bis zum Schlüssel verfolgen.">SchönWohn is an app for everyone looking for a flat in Germany: search, apply once with all documents, and follow every step until the keys.</p>
       <dl class="meta">
         <div><dt data-de="Rolle">Role</dt><dd data-de="UX/UI Designerin">UX/UI Designer</dd></div>
         <div><dt data-de="Plattform">Platform</dt><dd data-de="Mobile App">Mobile app</dd></div>
         <div><dt data-de="Branche">Industry</dt><dd>PropTech</dd></div>
-        <div><dt data-de="Jahr">Year</dt><dd>2026</dd></div>
+        <div><dt data-de="Dauer">Timeline</dt><dd data-de="1 Monat">1 month</dd></div>
       </dl>
       <div class="cover-hand"><img data-img="g_phone_home" alt="A woman on a sofa holding a phone with the SchönWohn app"></div>
     </div>
@@ -2933,7 +2935,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <div><dt data-de="Rolle">Role</dt><dd data-de="UX/UI Designerin">UX/UI Designer</dd></div>
         <div><dt data-de="Plattform">Platform</dt><dd data-de="Web, Desktop">Web, desktop</dd></div>
         <div><dt data-de="Branche">Industry</dt><dd>PropTech</dd></div>
-        <div><dt data-de="Jahr">Year</dt><dd>2026</dd></div>
+        <div><dt data-de="Dauer">Timeline</dt><dd data-de="1 Monat">1 month</dd></div>
       </dl>
       <div class="scene2 portalm" data-q="508,84 1368,126 1328,701 478,623" data-iw="1537"><img class="lapimg" src="assets/media/portal-laptop-man.webp" alt=""><div class="scr2 scrolly"><img data-img="p_dash" alt="The SchönWohn landlord portal on a laptop"></div></div>
     </div>
@@ -3534,7 +3536,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
 </section>
 <footer class="closing">
   <nav class="dest" aria-label="Pages"><a href="#work" data-de="Arbeiten">Work</a><a href="#beyond" data-de="Jenseits des Designs">Beyond Design</a><a href="#about" data-de="Über mich">About</a><a href="#home" data-de="Start">Start</a></nav>
-  <div class="legal"><span>© 2026 Tetiana Andreieva</span><span class="a11y-note" data-de="Barrierefreiheit: selbst geprüft nach WCAG 2.1 AA, Dezember 2026">Accessibility: self-checked against WCAG 2.1 AA, December 2026</span><span data-de="Hinter dem Design steckt ein Mensch.">Behind the design, there is a person.</span></div>
+  <div class="legal"><span>© 2026 Tetiana Andreieva</span><span class="a11y-note" data-de="Barrierefreiheit: selbst geprüft nach WCAG 2.1 AA">Accessibility: self-checked against WCAG 2.1 AA</span><span data-de="Hinter dem Design steckt ein Mensch.">Behind the design, there is a person.</span></div>
 </footer>
 
 <script>function PLDE(x){ return ({'Lviv, Ukraine':'Lwiw, Ukraine','Cologne Cathedral':'Kölner Dom','Sosnivka, Ukraine':'Sosniwka, Ukraine'})[x]||x; }</script>
