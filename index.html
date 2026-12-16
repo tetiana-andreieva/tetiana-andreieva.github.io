@@ -2322,6 +2322,8 @@ html .wall.manual .sweep{ animation:none !important; left:var(--x,50%) !importan
 .rmeta{ gap:6px 22px; }
 .rmeta span{ border:0 !important; padding:0 !important; color:var(--mut); }
 .view[data-view="portal"] .bring:not(.why):not(.plain) > div, .view[data-view="portal"] .gf > div{ border:0 !important; border-radius:0 !important; background:none !important; padding:18px 0 0 !important; position:relative; }
+/* 16 Dec: less text (her wish): the small labels above big headings are gone; labels that name a block on their own stay */
+.eyebrow:has(+ h1), .eyebrow:has(+ h2), .eyebrow:has(+ h3){ display:none !important; }
 /* 15 Dec: tools and skills on About (chips are info, so thin yellow frame) */
 .tools-wrap{ margin-top:clamp(40px,5vw,64px); }
 .tgroups{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 32px; margin-top:18px; }
@@ -2457,8 +2459,8 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
   <section>
     <div class="wrap">
       <p class="eyebrow" data-de="Ausgewählte Arbeiten">Selected work</p>
-      <h2 data-de="SchönWohn: eine Mietplattform, drei Projekte">SchönWohn: one rental platform, three projects</h2>
-      <p class="lead" data-de="Ein Ökosystem aus drei Teilen. Die Landingpage ist der Eingang, die App ist für Wohnungssuchende und das Webportal für Vermieter. Alle drei teilen eine Marke und einen Look, damit sich Mieter und Vermieter am selben Ort treffen. Von der Idee bis zum Prototyp.">One ecosystem in three parts. The landing page is the way in, the app is for people looking for a flat and the web portal is for landlords. All three share one brand and one look, so renters and landlords meet in the same place. From idea to prototype.</p>
+      <!-- 16 Dec: one big heading, no description (her wish) -->
+      <h2 data-de="SchönWohn. Ein Ökosystem, drei Projekte.">SchönWohn. One ecosystem, three projects.</h2>
       <div class="projects">
         <a class="proj" href="#landing">
           <span class="pimg lfull"><img data-img="landing" alt="The SchönWohn landing page" data-alt-de="Die SchönWohn-Landingpage"></span>
