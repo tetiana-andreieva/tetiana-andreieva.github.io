@@ -2378,6 +2378,15 @@ section{ padding-top:clamp(48px,5.6vw,88px); padding-bottom:clamp(48px,5.6vw,88p
 }
 /* 16 Dec: the app title on one line (her wish) */
 @media (min-width:821px){ h1.stagger.oneline span{ display:inline; } h1.stagger.oneline span + span::before{ content:" "; } }
+/* 16 Dec: personas (Anna, Ralf) clearer: photo on the left; on the right the description, then goals and frustrations side by side (her wish) */
+@media (min-width:821px){
+  .persona.pbig{ grid-template-columns:minmax(0,300px) minmax(0,1fr) !important; gap:clamp(32px,5vw,72px) !important; align-items:center !important; }
+  .persona.pbig > div{ display:block !important; }
+  .persona.pbig .lead{ font-size:clamp(22px,2vw,28px) !important; max-width:34ch !important; }
+  .persona.pbig .gf{ display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; gap:clamp(24px,3vw,48px) !important; margin-top:32px !important; padding-top:24px; border-top:1px solid rgba(128,128,128,.2); }
+}
+.persona.pbig .pnote{ margin-top:14px !important; }
+.persona.pbig ~ h2{ margin-top:clamp(64px,7vw,104px) !important; }
 /* 16 Dec: contact block at the end of every page (not on Home, which has its own) */
 .fcontact-sec{ border-top:1px solid rgba(128,128,128,.12); }
 html[data-page="home"] .fcontact-sec{ display:none; }
@@ -2766,6 +2775,8 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
         <img data-img="anna" alt="Anna smiling at her phone" width="476" height="634">
         <div>
           <p class="lead" data-de="Anna Müller, 29. UX-Designerin, zieht nach Hamburg und sucht eine 2-Zimmer-Wohnung bis 1.500 € warm.">Anna Müller, 29. UX designer, moving to Hamburg, looking for a 2-room flat up to €1,500 warm.</p>
+          <!-- 16 Dec: how Anna came about, one honest line right under her description (no formal interviews) -->
+          <p class="pnote" data-de="Proto-Persona aus offenen Gesprächen mit Freunden und Bekannten, die in Deutschland eine Wohnung gesucht haben. Keine formellen Interviews.">Proto-persona built from open talks with friends and acquaintances who looked for a flat in Germany. No formal interviews.</p>
           <div class="gf">
             <div><small data-de="Ziele">Goals</small><ul class="needs">
               <li data-de="Schnell eine passende Wohnung finden.">Find a fitting flat fast.</li>
@@ -2778,8 +2789,6 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
           </div>
         </div>
       </div>
-      <!-- 16 Dec: how Anna came about, now one short line (her wish: less text). Still honest: no formal interviews -->
-      <p class="pnote" data-de="Proto-Persona aus offenen Gesprächen mit Freunden und Bekannten, die in Deutschland eine Wohnung gesucht haben. Keine formellen Interviews.">Proto-persona built from open talks with friends and acquaintances who looked for a flat in Germany. No formal interviews.</p>
     </div>
   </section>
 
