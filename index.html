@@ -2371,6 +2371,11 @@ section{ padding-top:clamp(48px,5.6vw,88px); padding-bottom:clamp(48px,5.6vw,88p
 .tgroups small{ margin-bottom:0 !important; }
 .tools-ai{ max-width:980px !important; margin-top:22px !important; }
 @media (max-width:720px){ .tgroups > div{ grid-template-columns:1fr; row-gap:10px; } }
+/* 16 Dec: Home: "Three things" heading on one line, project pictures wider: 65 to 35 (her wish) */
+@media (min-width:821px){
+  .vh{ max-width:none !important; }
+  .proj{ grid-template-columns:minmax(0,65fr) minmax(0,35fr) !important; gap:clamp(24px,3.4vw,56px) !important; }
+}
 /* 16 Dec: contact block at the end of every page (not on Home, which has its own) */
 .fcontact-sec{ border-top:1px solid rgba(128,128,128,.12); }
 html[data-page="home"] .fcontact-sec{ display:none; }
