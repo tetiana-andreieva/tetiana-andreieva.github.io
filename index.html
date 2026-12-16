@@ -2190,7 +2190,8 @@ footer.closing .legal{ flex-wrap:wrap; gap:10px 24px; }
 @media (max-width:900px){ .bring.plain{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
 @media (max-width:560px){ .bring.plain{ grid-template-columns:1fr !important; } }
 .bring:not(.why){ column-gap:20px !important; row-gap:20px !important; }
-.legal .a11y-note{ border:1px solid #ffc700; border-radius:999px; padding:3px 10px; margin-top:-4px; }
+/* 16 Dec: plain text like the rest of the footer, no frame (her wish) */
+.legal .a11y-note{ border:0; padding:0; margin-top:0; }
 :root[data-theme="light"] section.doors, :root[data-theme="light"] .tower, :root[data-theme="light"] .scene2,
 :root[data-theme="light"] [data-view="sometimes"], :root[data-theme="light"] [data-view="silence"], :root[data-theme="light"] [data-view="grow"]{ --pinkT:#ff42ad; }
 .pg-cream{ --pinkT:#c8107a; }
@@ -2309,7 +2310,18 @@ html.sg-swipe .sg-it, html.sg-swipe .sg-stack, html.sg-swipe .sg-head{ scroll-sn
 .wt:hover .wt-go, .wt:focus-visible .wt-go{ transform:translateX(4px); }
 @media (max-width:980px){ .wt-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:520px){ .wt-grid{ grid-template-columns:1fr; } .wt{ min-height:0; } }
-/* 15 Dec: tools and skills on About (chips are info, so thin yellow frame) */
+/* 16 Dec: the light/dark line on the app phones can be dragged by the visitor (her wish); it moves by itself until touched */
+.wall:has(.wall-dark){ cursor:ew-resize; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.wall .sweep::after{ content:"↔"; position:absolute; top:50%; left:50%; width:34px; height:34px; transform:translate(-50%,-50%); border-radius:50%; background:#ff42ad; color:#0a0a0a; display:grid; place-items:center; font-size:16px; line-height:1; box-shadow:0 0 0 4px rgba(255,66,173,.25); }
+html .wall.manual .wall-dark{ animation:none !important; clip-path:inset(0 calc(100% - var(--x,50%)) 0 0) !important; }
+html .wall.manual .sweep{ animation:none !important; left:var(--x,50%) !important; opacity:1 !important; }
+.wall:focus-visible{ outline:2px solid #ff42ad; outline-offset:4px; }
+/* 16 Dec: fewer frames on the case pages (her wish): landlord quotes are open text with a short yellow line, tags are plain labels */
+.lvoices li{ border:0 !important; border-radius:0; padding:18px 0 0 !important; position:relative; }
+.lvoices li::before{ content:""; position:absolute; top:0; left:0; width:28px; height:2px; background:#ffc700; }
+.rmeta{ gap:6px 22px; }
+.rmeta span{ border:0 !important; padding:0 !important; color:var(--mut); }
+[data-view="portal"] .bring:not(.three) > div{ border:0 !important; border-radius:0 !important; background:none !important; padding:18px 0 0 !important; position:relative; }/* 15 Dec: tools and skills on About (chips are info, so thin yellow frame) */
 .tools-wrap{ margin-top:clamp(40px,5vw,64px); }
 .tgroups{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 32px; margin-top:18px; }
 .tgroups small{ display:block; font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.7; margin-bottom:12px; }
@@ -2498,7 +2510,7 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
       <div class="hart" aria-hidden="true" hidden><canvas id="sunland"></canvas></div>
       <!-- 10 Dec: the cube tower game sits small beside "Let's get to know each other" (her wish) -->
       <div class="tower tower-mini" id="towerSec">
-        <div class="tower-ui"><button type="button" class="tw-reset" id="twReset" data-de="Neu bauen">Build again</button></div>
+        <!-- 16 Dec: no "Build again" button any more: a click on the fallen cubes builds the tower again (her wish) -->
         <canvas id="towerCv" aria-label="A tower of coloured cubes. Click or tap it to throw a yellow ball."></canvas>
         <p class="tw-hint" id="twHint"></p>
       </div>
@@ -5273,7 +5285,7 @@ const sec=document.getElementById('towerSec'), cvs=document.getElementById('towe
 if(sec && cvs){
   const de=()=>document.documentElement.lang==='de';
   const hintEl=document.getElementById('twHint');
-  const TXT={ en:['Click or tap the tower to throw the ball. One throw per tower','Build again to throw once more'], de:['Klicke oder tippe auf den Turm, um den Ball zu werfen. Ein Wurf pro Turm','Baue neu, um noch einmal zu werfen'] };
+  const TXT={ en:['Click or tap the tower to throw the ball. One throw per tower','Click the cubes to build the tower again'], de:['Klicke oder tippe auf den Turm, um den Ball zu werfen. Ein Wurf pro Turm','Klicke auf die Würfel, um den Turm neu zu bauen'] };
   let started=false, thrown=false;
   function hint(){ hintEl.textContent=TXT[de()?'de':'en'][thrown?1:0]; }
   hint(); document.addEventListener('click',e=>{ if(e.target.closest && e.target.closest('.lang button')) setTimeout(hint,90); });
@@ -5324,7 +5336,7 @@ if(sec && cvs){
       setTimeout(()=>{ if(ball!==me || me.hit) return; scene.remove(me.mesh); world.removeBody(me.body); ball=null; thrown=false; hint(); },500); }
     // a fast ball can skip through the small cubes between two physics steps, so the hit is also checked against the tower's box
     const towerBox=new THREE.Box3(new THREE.Vector3(-N*S/2-.12,0,-N*S/2-.12), new THREE.Vector3(N*S/2+.12,COLORS.length*N*S+.12,N*S/2+.12)), sweep=new THREE.Ray(), hitP=new THREE.Vector3();
-    function onHit(me,point){ if(me.hit) return; me.hit=true;
+    function onHit(me,point){ if(me.hit) return; me.hit=true; me.hitAt=performance.now();
       if(point){ const v=me.body.velocity, d=new THREE.Vector3(v.x,v.y,v.z), sp=d.length(); d.normalize();
         bodies.forEach(b=>{ const dist=Math.hypot(b.position.x-point.x,b.position.y-point.y,b.position.z-point.z); if(dist>.6) return;
           const k=sp*.45*(1-dist/.6); b.wakeUp(); b.velocity.set(d.x*k+(Math.random()-.5),d.y*k+Math.random()*.8,d.z*k+(Math.random()-.5)); });
@@ -5338,6 +5350,7 @@ if(sec && cvs){
       if(ball){ ball.prev.copy(cur); if(!ball.hit && (cur.x>towerBox.max.x+.6 || cur.z<towerBox.min.z-.6 || cur.y<.15)) missed(ball); } }
     const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), plane=new THREE.Plane(new THREE.Vector3(0,0,1),0), hit=new THREE.Vector3();
     cvs.addEventListener('pointerdown',e=>{ const r=cvs.getBoundingClientRect(); ndc.set((e.clientX-r.left)/r.width*2-1, -((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ndc,camera);
+      if(gather) return; if(ball && ball.hit){ if(performance.now()-ball.hitAt>900) reassemble(); return; }
       if(ray.ray.intersectPlane(plane,hit)){ hit.y=Math.max(.1,hit.y); throwAt(hit.clone()); } });
     // "Build again": the fallen cubes fly back to their places, bottom rows first (instead of a new tower appearing)
     const home=[]; COLORS.forEach((c,level)=>{ for(let y=0;y<N;y++) for(let x=0;x<N;x++) for(let z=0;z<N;z++) home.push({p:new THREE.Vector3((x-(N-1)/2)*S,(level*N+y)*S+S/2,(z-(N-1)/2)*S)}); });
@@ -5358,7 +5371,6 @@ if(sec && cvs){
         qa.copy(f.q).slerp(qid,e); b.quaternion.set(qa.x,qa.y,qa.z,qa.w); });
       if(done){ bodies.forEach((b,i)=>{ const h=home[i].p; b.position.set(h.x,h.y,h.z); b.quaternion.set(0,0,0,1); b.velocity.setZero(); b.angularVelocity.setZero(); b.sleep(); });
         gather=null; thrown=false; hint(); } }
-    document.getElementById('twReset').addEventListener('click',reassemble);
     function resize(){ const r=cvs.getBoundingClientRect(); if(!r.width) return; renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height;
       const portrait=r.height>r.width; camera.position.set(portrait?8.2:6.8,portrait?4.4:3.8,portrait?15.5:12.2); camera.lookAt(0,portrait?2.1:1.8,0); camera.updateProjectionMatrix(); }
     addEventListener('resize',resize); if('ResizeObserver' in window) new ResizeObserver(()=>resize()).observe(sec); resize(); build();
@@ -5400,6 +5412,24 @@ document.querySelectorAll('.flipc .flip-in').forEach(function(b){ b.addEventList
   var mm=window._realMatchMedia||window.matchMedia; if(!mm.call(window,"(hover: none)").matches || !("IntersectionObserver" in window)) return;
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle("is-open", e.isIntersecting); }); }, {threshold:0.6});
   document.querySelectorAll(".door, .proj").forEach(function(el){ if(el.classList.contains("door") || el.querySelector(".pimg.doors")) io.observe(el); });
+})();
+</script>
+<script>
+// 16 Dec: the visitor can drag the light/dark line on the app phones (her wish). It moves by itself until someone touches it.
+(function(){
+  document.querySelectorAll('.wall').forEach(function(w){
+    if(!w.querySelector('.wall-dark')) return;
+    w.setAttribute('role','slider'); w.setAttribute('tabindex','0'); w.setAttribute('aria-valuemin','0'); w.setAttribute('aria-valuemax','100');
+    var lbl=function(){ return document.documentElement.lang==='de' ? 'Hell und dunkel vergleichen' : 'Compare light and dark'; };
+    w.setAttribute('aria-label',lbl());
+    var down=false, pct=50;
+    function set(p){ pct=Math.max(0,Math.min(100,p)); w.classList.add('manual'); w.style.setProperty('--x',pct+'%'); w.setAttribute('aria-valuenow',Math.round(pct)); }
+    function fromEvent(e){ var r=w.getBoundingClientRect(); set((e.clientX-r.left)/r.width*100); }
+    w.addEventListener('pointerdown',function(e){ down=true; try{ w.setPointerCapture(e.pointerId); }catch(_){} fromEvent(e); });
+    w.addEventListener('pointermove',function(e){ if(down) fromEvent(e); });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){ w.addEventListener(t,function(){ down=false; }); });
+    w.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); set((w.classList.contains('manual')?pct:50)+(e.key==='ArrowRight'?5:-5)); } });
+  });
 })();
 </script>
 </body>
