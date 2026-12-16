@@ -2398,6 +2398,9 @@ section{ padding-top:clamp(48px,5.6vw,88px); padding-bottom:clamp(48px,5.6vw,88p
 @keyframes lfscroll{ 0%,8%{ object-position:50% 0; } 50%,58%{ object-position:50% 100%; } 100%{ object-position:50% 0; } }
 html .pimg.lfull.play img, html.calm .pimg.lfull.play img{ animation:lfscroll 24s ease-in-out infinite !important; transition:none !important; }
 @media (prefers-reduced-motion:reduce){ html .pimg.lfull.play img{ animation:none !important; } }
+/* 16 Dec: on the case pages, Where to next shows only the other two projects (her wish) */
+.wt-grid.wt-two{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; max-width:720px; }
+@media (max-width:560px){ .wt-grid.wt-two{ grid-template-columns:1fr !important; } }
 /* 16 Dec: contact block at the end of every page (not on Home, which has its own) */
 .fcontact-sec{ border-top:1px solid rgba(128,128,128,.12); }
 html[data-page="home"] .fcontact-sec{ display:none; }
@@ -2934,11 +2937,9 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
   <section class="whereto">
     <div class="wrap">
       <p class="eyebrow" data-de="Wohin als Nächstes?">Where to next?</p>
-      <div class="wt-grid">
+      <div class="wt-grid wt-two">
         <a class="wt" href="#portal"><small>SchönWohn</small><b data-de="Das Webportal">The web portal</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#landing"><small>SchönWohn</small><b data-de="Landingpage">Landing page</b><span class="wt-go" aria-hidden="true">→</span></a>
-        <a class="wt" href="#beyond"><small data-de="Mehr als UX">More than UX</small><b data-de="Jenseits des Designs">Beyond Design</b><span class="wt-go" aria-hidden="true">→</span></a>
-        <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -3203,11 +3204,9 @@ html.has-gcur, html.has-gcur *, html.has-gcur a, html.has-gcur button, html.has-
   <section class="whereto">
     <div class="wrap">
       <p class="eyebrow" data-de="Wohin als Nächstes?">Where to next?</p>
-      <div class="wt-grid">
+      <div class="wt-grid wt-two">
         <a class="wt" href="#app"><small>SchönWohn</small><b data-de="Die App">The app</b><span class="wt-go" aria-hidden="true">→</span></a>
         <a class="wt" href="#landing"><small>SchönWohn</small><b data-de="Landingpage">Landing page</b><span class="wt-go" aria-hidden="true">→</span></a>
-        <a class="wt" href="#beyond"><small data-de="Mehr als UX">More than UX</small><b data-de="Jenseits des Designs">Beyond Design</b><span class="wt-go" aria-hidden="true">→</span></a>
-        <a class="wt" href="#about"><small data-de="Wer ich bin">Who I am</small><b data-de="Über mich">About me</b><span class="wt-go" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
